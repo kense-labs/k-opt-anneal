@@ -2,7 +2,7 @@ namespace opt_anneal;
 
 import std;
 import math;
-import .internal.core;
+import .internal.opt_anneal_core;
 
 struct AnnealResult {
     ok:          bool = false,
@@ -23,15 +23,15 @@ fn anneal(x0: f64, target: f64, t0: f64, cool: f64, steps: i64, seed: i64) -> An
     }
     var st = if seed <= 0 { 1 } else { seed & 2147483647 };
     var cur_x = x0;
-    var cur_e = core::energy(cur_x, target);
+    var cur_e = opt_anneal_core::energy(cur_x, target);
     var best_x = cur_x;
     var best_e = cur_e;
     var temp = t0;
     for i in 0..steps {
-        let delta_x = (core::lcg_u(st) * 2.0 - 1.0) * (0.5 + temp * 0.2);
+        let delta_x = (opt_anneal_core::lcg_u(st) * 2.0 - 1.0) * (0.5 + temp * 0.2);
         let cand_x = cur_x + delta_x;
-        let cand_e = core::energy(cand_x, target);
-        let u = core::lcg_u(st);
+        let cand_e = opt_anneal_core::energy(cand_x, target);
+        let u = opt_anneal_core::lcg_u(st);
         if cand_e <= cur_e || (u > 0.0 && log(u) < -(cand_e - cur_e) / temp) {
             cur_x = cand_x;
             cur_e = cand_e;

@@ -1,4 +1,4 @@
-namespace core;
+namespace opt_anneal_core;
 
 import std;
 
