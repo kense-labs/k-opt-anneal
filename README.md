@@ -1,6 +1,6 @@
 # k-opt-anneal
 
-K1675 · 模拟退火 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1675 · 模拟退火 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 确定性指数退火模拟退火优化器（Simulated Annealing），保存全局历史最优解并验证最终能量不高于初始能量。
 
@@ -11,7 +11,7 @@ K1675 · 模拟退火 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import opt_anneal;`：
 
 ```sh
-k add kense-labs/k-opt-anneal --version "^0.1.0"
+k add kense-labs/k-opt-anneal --version "^0.1.1"
 k lock
 k audit
 ```
