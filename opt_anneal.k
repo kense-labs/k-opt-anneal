@@ -12,12 +12,12 @@ struct AnnealResult {
     final_temp:  f64  = 0.0,
 }
 
-fn anneal_diagnostic(rc: i64) -> const u8[:] {
+inline fn anneal_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid temperature, cooling factor (0,1), or steps";
 }
 
-fn anneal(x0: f64, target: f64, t0: f64, cool: f64, steps: i64, seed: i64) -> AnnealResult {
+inline fn anneal(x0: f64, target: f64, t0: f64, cool: f64, steps: i64, seed: i64) -> AnnealResult {
     if t0 <= 0.0 || cool <= 0.0 || cool >= 1.0 || steps < 10 {
         return AnnealResult { ok: false, rc: 1, .. };
     }
